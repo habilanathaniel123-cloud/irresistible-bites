@@ -1,0 +1,756 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#174b37">
+<title>DE IRRESISTIBLE BITES</title>
+
+<style>
+:root{
+ --green:#174b37;
+ --deep:#103626;
+ --gold:#c9a45c;
+ --cream:#fbf7ed;
+ --white:#fff;
+ --text:#26392e;
+ --muted:#78857b;
+ --border:#e9e5d9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--cream);
+ color:var(--text);
+ padding-bottom:85px;
+}
+button{cursor:pointer;font-family:inherit}
+header{
+ background:var(--green);
+ color:white;
+ padding:17px 12px;
+ text-align:center;
+}
+.brand-logo{
+ width:148px;
+ height:145px;
+ object-fit:contain;
+ display:block;
+ margin:0 auto 12px;
+ border-radius:50%;
+ background:white;
+}
+.brand-name{
+ font-size:22px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+.brand-tag{
+ color:#ead6a5;
+ font-size:11px;
+ letter-spacing:2px;
+ margin-top:7px;
+}
+.page{display:none;min-height:70vh}
+.page.active{display:block}
+.hero{
+ margin:15px;
+ min-height:280px;
+ border-radius:22px;
+ padding:30px 23px;
+ background:
+ linear-gradient(90deg,rgba(12,49,35,.95),rgba(12,49,35,.55)),
+ url("images/cake.jpg");
+ background-size:cover;
+ background-position:center;
+ color:white;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+}
+.hero small{
+ color:#e8cc8a;
+ font-weight:bold;
+ letter-spacing:2px;
+}
+.hero h1{
+ font-size:31px;
+ line-height:1.2;
+ margin:12px 0;
+}
+.hero p{line-height:1.7;color:#f2f1e8}
+.btn{
+ border:0;
+ padding:13px 17px;
+ border-radius:10px;
+ font-weight:bold;
+ background:var(--gold);
+ color:#253a2c;
+}
+.btn.green{background:var(--green);color:white}
+.btn.outline{
+ background:transparent;
+ border:1px solid var(--gold);
+ color:var(--gold);
+}
+.btn.small{padding:8px 11px;font-size:12px}
+.section{padding:20px 15px}
+.section-heading{
+ font-size:22px;
+ color:var(--green);
+ margin-bottom:8px;
+}
+.section-sub{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.6;
+ margin-bottom:17px;
+}
+.products{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
+}
+.product{
+ background:white;
+ border-radius:16px;
+ overflow:hidden;
+ box-shadow:0 4px 15px #163b2910;
+ border:1px solid #eeeade;
+}
+.product img{
+ width:100%;
+ height:145px;
+ object-fit:cover;
+ display:block;
+ background:#eee;
+}
+.product-info{padding:12px}
+.product h3{font-size:15px;margin-bottom:7px}
+  .sizes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.size-btn{padding:7px 10px;border:1px solid #dedfd6;border-radius:20px;background:#fbf7ed;font-size:12px;font-weight:bold}
+.size-btn.active{background:var(--green);color:white;border-color:var(--green)}
+.price{
+ color:var(--green);
+ font-weight:900;
+ font-size:15px;
+ margin-bottom:10px;
+}
+.product .btn{width:100%}
+.feature-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.feature{
+ background:white;
+ padding:17px;
+ border-radius:14px;
+ border:1px solid var(--border);
+}
+.feature strong{display:block;color:var(--green);margin-bottom:7px}
+.card{
+ background:white;
+ border-radius:17px;
+ padding:18px;
+ margin:15px;
+ border:1px solid var(--border);
+ box-shadow:0 3px 14px #123b3010;
+}
+input,textarea,select{
+ display:block;
+ width:100%;
+ padding:13px;
+ border:1px solid #dedfd6;
+ border-radius:10px;
+ margin:8px 0 15px;
+ background:white;
+ font-size:15px;
+ color:var(--text);
+}
+label{font-size:13px;font-weight:bold}
+textarea{min-height:85px;resize:vertical}
+.bottom-nav{
+ position:fixed;
+ z-index:20;
+ bottom:0;left:0;right:0;
+ display:flex;
+ justify-content:space-around;
+ background:white;
+ padding:10px 2px calc(10px + env(safe-area-inset-bottom));
+ box-shadow:0 -4px 20px #00000012;
+}
+.nav-item{
+ background:transparent;
+ border:0;
+ color:#7a877e;
+ font-size:10px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:5px;
+ min-width:55px;
+}
+.nav-item span{font-size:21px}
+.nav-item.active{color:var(--green);font-weight:bold}
+.cart-row{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:13px 0;
+ border-bottom:1px solid var(--border);
+}
+.cart-row small{color:var(--muted)}
+.total{
+ font-size:20px;
+ font-weight:900;
+ color:var(--green);
+ margin:18px 0;
+}
+.empty{
+ padding:30px 10px;
+ text-align:center;
+ color:var(--muted);
+}
+.admin-product{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ padding:12px 0;
+ border-bottom:1px solid var(--border);
+}
+.admin-actions{display:flex;gap:5px}
+footer{
+ background:var(--deep);
+ color:white;
+ text-align:center;
+ padding:30px 15px;
+ margin-top:25px;
+}
+footer p{font-size:12px;color:#e4e0d4;margin-top:9px}
+hr{border:0;border-top:1px solid var(--border);margin:17px 0}
+.pill{
+ display:inline-block;
+ padding:6px 11px;
+ border-radius:20px;
+ background:#eaf1e9;
+ color:var(--green);
+ font-size:11px;
+ font-weight:bold;
+}
+@media(min-width:700px){
+ main{max-width:1050px;margin:auto}
+ .products{grid-template-columns:repeat(3,1fr)}
+ .product img{height:210px}
+ .hero{min-height:340px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <img class="brand-logo" src="logo.png" alt="DE IRRESISTIBLE BITES Logo"
+ onerror="this.style.display='none'">
+ <div class="brand-name">DE IRRESISTIBLE BITES</div>
+ <div class="brand-tag">CAKES • SNACKS • MORE...</div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="page active" id="home">
+ <div class="hero">
+  <small>WELCOME TO OUR KITCHEN</small>
+  <h1>Good Food.<br>Beautiful Moments.</h1>
+  <p>Enjoy freshly prepared cakes, delicious snacks and refreshing drinks made with love.</p>
+  <br>
+  <button class="btn" onclick="showPage('menu')">EXPLORE OUR MENU →</button>
+ </div>
+
+ <div class="section">
+  <h2 class="section-heading">Welcome to DE IRRESISTIBLE BITES</h2>
+  <p class="section-sub">Every bite is made to bring you joy. Discover something delicious today.</p>
+  <div class="feature-grid">
+   <div class="feature">
+    <strong>Freshly Made</strong>
+    <p class="section-sub">Quality treats prepared with care.</p>
+   </div>
+   <div class="feature">
+    <strong>Special Occasions</strong>
+    <p class="section-sub">Cakes and treats for your celebrations.</p>
+   </div>
+   <div class="feature">
+    <strong>Easy Ordering</strong>
+    <p class="section-sub">Order your favourites through WhatsApp.</p>
+   </div>
+   <div class="feature">
+    <strong>Made with Love</strong>
+    <p class="section-sub">Delicious moments in every order.</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="section">
+  <h2 class="section-heading">Customer Favourites</h2>
+  <p class="section-sub">Take a look at some of our delicious products.</p>
+  <div class="products" id="homeProducts"></div>
+ </div>
+
+ <footer>
+  <h3>DE IRRESISTIBLE BITES</h3>
+  <p>CAKES • SNACKS • MORE...</p>
+  <p>Contact us: 09011085949</p>
+  <p>© 2026 DE IRRESISTIBLE BITES</p>
+ </footer>
+</section>
+
+<!-- MENU -->
+<section class="page" id="menu">
+ <div class="section">
+  <h2 class="section-heading">Our Delicious Menu</h2>
+  <p class="section-sub">Choose your favourites and add them to your cart.</p>
+  <div class="products" id="productList"></div>
+ </div>
+</section>
+
+<!-- CART -->
+<section class="page" id="cart">
+ <div class="section">
+  <h2 class="section-heading">Your Shopping Cart</h2>
+  <p class="section-sub">Review your order before checking out.</p>
+  <div class="card" style="margin:0">
+   <div id="cartItems"></div>
+   <div class="total" id="cartTotal">Total: ₦0</div>
+   <hr>
+   <h3>Delivery Details</h3>
+   <label>Your full name</label>
+   <input id="customerName" placeholder="Enter your name">
+   <label>Phone number</label>
+   <input id="customerPhone" type="tel" placeholder="Your phone number">
+   <label>Delivery address</label>
+   <textarea id="customerAddress" placeholder="Where should we deliver?"></textarea>
+    <button type="button" id="locBtn" onclick="useMyLocation()" style="display:block;width:100%;padding:12px;margin:10px 0;border-radius:8px;border:none;background:#25D366;color:#fff;font-weight:bold;font-size:16px;">📍 Use My Location</button>
+   <label>Additional instructions</label>
+   <textarea id="customerNote" placeholder="Any special instructions?"></textarea>
+   <button class="btn green" style="width:100%" onclick="checkout()">ORDER ON WHATSAPP</button>
+  </div>
+ </div>
+</section>
+
+<!-- ACCOUNT -->
+<section class="page" id="account">
+ <div class="section">
+  <h2 class="section-heading">My Account</h2>
+  <p class="section-sub">Create an account or log in.</p>
+  <div class="card" id="accountContent" style="margin:0"></div>
+ </div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="about">
+ <div class="section">
+  <h2 class="section-heading">About Us</h2>
+  <div class="card" style="margin:0">
+   <h3>DE IRRESISTIBLE BITES</h3>
+   <br>
+   <p class="section-sub">We are passionate about making delicious cakes, snacks and refreshing drinks. Our goal is to make every occasion special with tasty treats and excellent service.</p>
+   <p class="pill">CAKES • SNACKS • MORE...</p>
+  </div>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section class="page" id="contact">
+ <div class="section">
+  <h2 class="section-heading">Contact Us</h2>
+  <div class="card" style="margin:0">
+   <h3>We'd love to hear from you!</h3>
+   <p class="section-sub">Have a question or want to place an order? Contact us on WhatsApp.</p>
+   <p><b>WhatsApp:</b> 09011085949</p><br>
+   <button class="btn green" style="width:100%" onclick="contactWhatsApp()">CHAT WITH US</button>
+  </div>
+ </div>
+</section>
+
+<!-- ADMIN -->
+<section class="page" id="admin">
+ <div class="section">
+  <h2 class="section-heading">Admin Dashboard</h2>
+  <p class="section-sub">Manage your bakery products.</p>
+  <div class="card" id="adminContent" style="margin:0">
+   <h3>Administrator Login</h3>
+   <p class="section-sub">Enter your admin PIN to continue.</p>
+   <label>Admin PIN</label>
+   <input id="adminPin" type="password" placeholder="Enter admin PIN">
+   <button class="btn green" style="width:100%" onclick="adminLogin()">LOGIN TO DASHBOARD</button>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+ <button class="nav-item active" onclick="showPage('home',this)">
+  <span>⌂</span>Home
+ </button>
+ <button class="nav-item" onclick="showPage('menu',this)">
+  <span>☷</span>Menu
+ </button>
+ <button class="nav-item" onclick="showPage('cart',this)">
+  <span>🛒</span>Cart
+ </button>
+ <button class="nav-item" onclick="showPage('account',this)">
+  <span>♙</span>Account
+ </button>
+ <button class="nav-item" onclick="showPage('admin',this)">
+  <span>⚙</span>Admin
+ </button>
+</nav>
+
+<script>
+const WHATSAPP_NUMBER="2349011085949";
+const ADMIN_PIN="2468";
+
+const defaultProducts=[
+ {id:1,name:"Birthday Cake",price:25000,image:"cake.jpg"},
+ {id:2,name:"Cupcakes",price:5000,image:"cupcakes.jpg"},
+ {id:3,name:"Chin Chin",price:3000,image:"chin-chin.jpg"},
+ {id:4,name:"Chicken",price:7000,image:"chicken.jpg"},
+ {id:5,name:"Meat Pie",price:1500,image:"meat-pie.jpg"},
+ {id:6,name:"Buns",price:1000,image:"buns.jpg"},
+ {id:7,name:"Sausage Roll",price:1500,image:"sausage-roll.jpg"},
+ {id:8,name:"Zobo",price:1500,image:"zobo.jpg"},
+ {id:9,name:"Milkshake",price:3500,image:"milkshake.jpg"}
+];
+
+let products=load("dib_products",defaultProducts);
+  // Auto-fix old products that only have Standard
+products.forEach(p=>{
+ if(!p.sizes || p.sizes.length===0 || (p.sizes.length===1 && p.sizes[0].label==="Standard")){
+  
+ }const base=p.price||1000;
+const n=(p.name||"").toLowerCase();
+if(n.includes("cake")) p.sizes=[{label:"1 Square",price:base},{label:"2 Square",price:base*2},{label:"3-Step",price:base*3}];
+else if(n.includes("zobo")||n.includes("milkshake")||n.includes("drink")) p.sizes=[{label:"25CL",price:base},{label:"30CL",price:Math.round(base*1.3)},{label:"50CL",price:Math.round(base*1.8)}];
+else if(n.includes("cupcake")||n.includes("buns")) p.sizes=[{label:"Box of 4",price:base},{label:"Box of 6",price:Math.round(base*1.5)},{label:"Box of 12",price:base*2}];
+else p.sizes=[{label:"Small",price:base},{label:"Medium",price:Math.round(base*1.5)},{label:"Large",price:base*2}];
+});
+let cart=load("dib_cart",[]);
+let users=load("dib_users",[]);
+let currentUser=localStorage.getItem("dib_user")||"";
+let isAdmin=false;
+
+function load(key,fallback){
+ try{
+  const data=localStorage.getItem(key);
+  return data?JSON.parse(data):JSON.parse(JSON.stringify(fallback));
+ }catch(e){return JSON.parse(JSON.stringify(fallback))}
+}
+function save(){
+ localStorage.setItem("dib_products",JSON.stringify(products));
+ localStorage.setItem("dib_cart",JSON.stringify(cart));
+ localStorage.setItem("dib_users",JSON.stringify(users));
+}
+function money(n){
+ return "₦"+Number(n).toLocaleString("en-NG");
+}
+function safe(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function showPage(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav-item").forEach(p=>p.classList.remove("active"));
+ if(button)button.classList.add("active");
+ else{
+  const ids=["home","menu","cart","account","admin"];
+  const index=ids.indexOf(id);
+  if(index>=0)document.querySelectorAll(".nav-item")[index].classList.add("active");
+ }
+ if(id==="menu")renderProducts();
+ if(id==="cart")renderCart();
+ if(id==="account")renderAccount();
+ window.scrollTo(0,0);
+}
+
+function productCard(p){
+ if(!p.sizes || !p.sizes.length) p.sizes=[{label:"Standard",price:p.price}];
+ let current = window['sel_'+p.id] || 0;
+ return `<article class="product">
+ <img src="${safe(p.image)}" alt="${safe(p.name)}" onerror="this.onerror=null;this.src='https://placehold.co/500x350/f4efe3/174b37?text=DE+IRRESISTIBLE+BITES'">
+ <div class="product-info">
+  <h3>${safe(p.name)}</h3>
+  <div class="sizes">${p.sizes.map((s,i)=>`<button class="size-btn ${i===current?'active':''}" onclick="selectSize(${p.id},${i},this)">${safe(s.label)}</button>`).join('')}</div>
+  <div class="price" id="price-${p.id}">${money(p.sizes[current].price)}</div>
+  <button class="btn green small" onclick="addToCart(${Number(p.id)})">ADD TO CART +</button>
+ </div>
+</article>`;
+}
+function selectSize(id,index,btn){
+ window['sel_'+id]=index;
+ const p=products.find(x=>x.id===id);
+ document.getElementById('price-'+id).textContent=money(p.sizes[index].price);
+ btn.parentElement.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+  }
+function renderProducts(){
+ document.getElementById("productList").innerHTML=
+ products.map(productCard).join("")||'<p class="empty">No products available yet.</p>';
+ document.getElementById("homeProducts").innerHTML=
+ products.slice(0,4).map(productCard).join("");
+}
+function addToCart(id){
+ const p=products.find(x=>x.id===id);
+ if(!p) return;
+ if(!p.sizes || !p.sizes.length) p.sizes=[{label:"Standard",price:p.price}];
+ let idx = window['sel_'+id] || 0;
+ let chosen = p.sizes[idx] || p.sizes[0];
+ let cartId = id + "_" + chosen.label;
+ const item=cart.find(x=>x.id===cartId);
+ if(item) item.qty++;
+ else cart.push({id:cartId,name:p.name+" ("+chosen.label+")",price:chosen.price,qty:1,image:p.image});
+ save();
+ alert(p.name+" ("+chosen.label+") added to your cart!");
+   }
+function renderCart(){
+ const area=document.getElementById("cartItems");
+ if(!cart.length){
+  area.innerHTML='<div class="empty">Your cart is empty. Visit our menu to get started.</div>';
+ }else{
+  area.innerHTML=cart.map(p=>`
+   <div class="cart-row">
+    <div><b>${safe(p.name)}</b><br><small>${money(p.price)} each</small></div>
+    <div>
+     <button onclick="changeQty('${p.id}',-1)" style="font-size:22px;padding:10px 16px;min-width:46px;min-height:46px;border-radius:10px;">-</button>
+     <b style="padding:5px">${p.qty}</b>
+     <button onclick="changeQty('${p.id}',1)" style="font-size:22px;padding:10px 16px;min-width:46px;min-height:46px;border-radius:10px;">+</button>
+    </div>
+   </div>`).join("");
+ }
+ const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+ document.getElementById("cartTotal").textContent="Total: "+money(total);
+}
+function changeQty(id,change){
+ const item=cart.find(p=>p.id===id);
+ if(!item)return;
+ item.qty+=change;
+ if(item.qty<=0)cart=cart.filter(p=>p.id!==id);
+ save();renderCart();
+}
+function checkout(){
+ if(!cart.length){alert("Your cart is empty.");return;}
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+ const note=document.getElementById("customerNote").value.trim();
+  const locInput=document.getElementById("customerAddress");
+const loc=locInput?locInput.value:"";
+ if(!name||!phone||!address){
+  const input=document.getElementById("customerAddress");
+  return;
+ }
+ let message="Hello DE IRRESISTIBLE BITES! I would like to place an order.\n\n";
+ message+="Name: "+name+"\nPhone: "+phone+"\nAddress: "+address+"\n\n";
+ cart.forEach(p=>{
+  message+=p.name+" x "+p.qty+" = "+money(p.price*p.qty)+"\n";
+ });
+ message+="\nTOTAL: "+money(cart.reduce((s,p)=>s+p.price*p.qty,0));
+ if(note)message+="\nInstructions: "+note;
+  if(loc)message+="\n📍 Delivery Location: "+loc;
+else if(deliveryLink)message+="\n📍 Delivery Location: "+deliveryLink;
+ window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
+}
+  function useMyLocation(){
+ const input=document.getElementById("customerAddress");
+ if(!input) return;
+ input.value="Getting location...";
+ if(!navigator.geolocation){ input.value=""; alert("Location not supported"); return; }
+ navigator.geolocation.getCurrentPosition(function(pos){
+   const link="https://www.google.com/maps?q="+pos.coords.latitude+","+pos.coords.longitude;
+   input.value=link;
+ }, function(){ input.value=""; alert("Please allow location permission"); });
+  }
+function contactWhatsApp(){
+ window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hello DE IRRESISTIBLE BITES!"),"_blank");
+}
+
+function renderAccount(){
+ const area=document.getElementById("accountContent");
+ if(currentUser){
+  area.innerHTML=`
+   <h3>Welcome, ${safe(currentUser)}!</h3>
+   <p class="section-sub">You are logged in.</p>
+   <button class="btn green" onclick="logout()">LOG OUT</button>`;
+ }else{
+  area.innerHTML=`
+   <h3>Create an Account</h3>
+   <label>Full name</label>
+   <input id="regName" placeholder="Your full name">
+   <label>Email</label>
+   <input id="regEmail" type="email" placeholder="Your email">
+   <label>Password</label>
+   <input id="regPass" type="password" placeholder="Create a password">
+   <button class="btn green" style="width:100%" onclick="register()">CREATE ACCOUNT</button>
+   <hr>
+   <h3>Already have an account?</h3>
+   <label>Email</label>
+   <input id="loginEmail" type="email" placeholder="Your email">
+   <label>Password</label>
+   <input id="loginPass" type="password" placeholder="Your password">
+   <button class="btn" style="width:100%" onclick="login()">LOGIN</button>`;
+ }
+}
+function register(){
+ const name=document.getElementById("regName").value.trim();
+ const email=document.getElementById("regEmail").value.trim().toLowerCase();
+ const pass=document.getElementById("regPass").value;
+ if(!name||!email||!pass){alert("Complete all fields.");return;}
+ if(users.some(u=>u.email===email)){alert("Email already registered.");return;}
+ users.push({name,email,pass});
+ currentUser=name;
+ localStorage.setItem("dib_user",name);
+ save();renderAccount();
+ alert("Account created!");
+}
+function login(){
+ const email=document.getElementById("loginEmail").value.trim().toLowerCase();
+ const pass=document.getElementById("loginPass").value;
+ const user=users.find(u=>u.email===email&&u.pass===pass);
+ if(!user){alert("Incorrect email or password.");return;}
+ currentUser=user.name;
+ localStorage.setItem("dib_user",currentUser);
+ renderAccount();
+}
+function logout(){
+ currentUser="";
+ localStorage.removeItem("dib_user");
+ renderAccount();
+}
+
+function adminLogin(){
+ const pin=document.getElementById("adminPin").value;
+ if(pin!==ADMIN_PIN){alert("Incorrect admin PIN.");return;}
+ isAdmin=true;
+ renderAdmin();
+}
+function renderAdmin(){
+ document.getElementById("adminContent").innerHTML=`
+  <span class="pill">ADMIN ACCESS</span>
+  <br><br>
+  <h3>Product Management</h3>
+  <p class="section-sub">Add products or update your menu.</p>
+  <label>Product name</label>
+  <input id="newName" placeholder="Product name">
+  <label>Price in Naira</label>
+  <input id="newPrice" type="number" min="1" placeholder="Enter price">
+  <label>Product Photo - From Phone</label>
+<label style="display:block;background:#eaf1e9;padding:13px;border-radius:10px;text-align:center;font-weight:bold;color:#174b37;margin:8px 0 15px">📷 TAP TO ADD PHOTO FROM PHONE<input id="newImageFile" type="file" accept="image/*" style="display:none" onchange="previewImage(this)"></label>
+<img id="imgPreview" style="width:100%;border-radius:10px;display:none;margin-bottom:10px">
+<input type="hidden" id="newImage">
+  <button class="btn green" style="width:100%" onclick="addProduct()">ADD PRODUCT</button>
+  <hr>
+  <h3>Manage Existing Products</h3>
+  <div id="adminProducts"></div>
+  <br>
+  <button class="btn outline" onclick="adminLogout()">LOG OUT OF ADMIN</button>
+ `;
+ renderAdminProducts();
+}
+  let tempImage="";
+function previewImage(input){
+  const file=input.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    tempImage=e.target.result;
+    document.getElementById("newImage").value=tempImage;
+    const img=document.getElementById("imgPreview");
+    img.src=tempImage;
+    img.style.display="block";
+  };
+  reader.readAsDataURL(file);
+  }
+function addProduct(){
+ const name=document.getElementById("newName").value.trim();
+ const price=Number(document.getElementById("newPrice").value);
+ const image=document.getElementById("newImage").value.trim();
+ if(!name||!Number.isFinite(price)||price<=0||!image){
+  alert("Enter a product name, valid price and image filename.");
+  return;
+ }
+  const sizesText=document.getElementById("newSizes").value.trim();
+let sizes=[];
+if(sizesText){
+ sizes=sizesText.split(",").map(s=>{ const parts=s.split(":"); return {label:parts[0].trim(),price:Number(parts[1])}; }).filter(s=>s.label && s.price>0);
+}
+if(!sizes.length) sizes=[{label:"Standard",price:price}];
+ products.push({id:Date.now(),name,price:sizes[0].price,image,sizes});
+ save();renderAdmin();renderProducts();
+ alert("Product added successfully!");
+}
+function renderAdminProducts(){
+ const area=document.getElementById("adminProducts");
+ if(!products.length){area.innerHTML="<p>No products added.</p>";return;}
+ area.innerHTML=products.map(p=>`
+  <div class="admin-product">
+   <div><b>${safe(p.name)}</b><br><small>${money(p.price)}</small></div>
+   <div class="admin-actions">
+    <button class="btn small" onclick="editProduct(${p.id})">EDIT</button>
+    <button class="btn small" style="background:#f2dddd;color:#802222" onclick="deleteProduct(${p.id})">DELETE</button>
+   </div>
+  </div>`).join("");
+}
+function editProduct(id){
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+ const name=prompt("Product name:",p.name);
+ if(name===null)return;
+ const price=prompt("Product price:",p.price);
+ if(price===null)return;
+ const image=prompt("Image filename:",p.image);
+ if(image===null)return;
+ let oldSizes="";
+ if(p.sizes && p.sizes.length) oldSizes=p.sizes.map(s=>s.label+":"+s.price).join(", ");
+ const sizesText=prompt("Sizes & Prices - Example: 1 Square:10000, 3-Step:50000",oldSizes);
+ if(sizesText===null)return;
+ if(!name.trim()||!Number.isFinite(Number(price))){
+  alert("Please enter valid product details");
+  return;
+ }
+ let sizes=[];
+ if(sizesText.trim()){
+  sizes=sizesText.split(",").map(s=>{ const parts=s.split(":"); return {label:parts[0].trim(),price:Number(parts[1])}; }).filter(s=>s.label && s.price>0);
+ }
+ if(!sizes.length) sizes=[{label:"Standard",price:Number(price)}];
+ p.name=name.trim();p.price=sizes[0].price;p.image=image.trim();p.sizes=sizes;
+ save();renderAdminProducts();renderProducts();
+  }
+function deleteProduct(id){
+ if(!confirm("Are you sure you want to delete this product?"))return;
+ products=products.filter(p=>p.id!==id);
+ cart=cart.filter(p=>p.id!==id);
+ save();renderAdminProducts();renderProducts();
+}
+function adminLogout(){
+ isAdmin=false;
+ document.getElementById("adminContent").innerHTML=`
+  <h3>Administrator Login</h3>
+  <p class="section-sub">Enter your admin PIN to continue.</p>
+  <label>Admin PIN</label>
+  <input id="adminPin" type="password" placeholder="Enter admin PIN">
+  <button class="btn green" style="width:100%" onclick="adminLogin()">LOGIN TO DASHBOARD</button>`;
+}
+
+renderProducts();
+renderCart();
+renderAccount();
+</script>
+</body>
+</html> 
